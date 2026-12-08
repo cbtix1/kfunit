@@ -1,0 +1,48 @@
+<fieldset class="total-view groupbox" 
+     hx-get="{{ url_for('view.space_page_total_view') }}"
+     hx-trigger="{{model_space_page.update_interval}}"
+     hx-swap="outerHTML">
+    <legend class="groupbox-title">전체 보기</legend>
+    <dl>
+        <div class="total-view-item">
+            <dt>디바이스 ID</dt>
+            <dd>{{ model_space_page.device_id }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>디바이스 IP</dt>
+            <dd>{{ model_space_page.device_ip }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>프로토콜</dt>
+            <dd>{{ model_space_page.protocol }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>가용유닛</dt>
+            <dd>{{ model_space_page.available_units }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>평행흔들기 여부</dt>
+            <dd>{{ model_space_page.parallel_shake }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>디바이스 상태</dt>
+            <dd>{{ model_space_page.device_status }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>연결 상태</dt>
+            <dd>{{ model_space_page.connection_status }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>마지막 보드통신</dt>
+            <dd>{{ model_space_page.last_update_time }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>현재 위치</dt>
+            <dd>{{ model_space_page.current_position }}</dd>
+        </div>
+        <div class="total-view-item">
+            <dt>업데이트 간격</dt>
+            <dd>{{ model_space_page.update_interval }}</dd>
+        </div>
+    </dl>
+</fieldset>

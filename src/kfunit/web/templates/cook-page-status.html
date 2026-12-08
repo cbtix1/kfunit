@@ -1,0 +1,16 @@
+<div class="kfw-recipe-card" id="cook-page-status"
+     hx-get="{{ url_for('view.cook_page_status') }}"
+     hx-trigger="every 500ms"
+     hx-swap="outerHTML">
+    <div class="kfw-recipe-card-head">
+        <span>01</span>
+        <span>대기</span>
+    </div>
+    <div class="kfw-recipe-card-body">
+        <span id="cook-page-accumulated-time">{{ "%02d:%02d"|format(cook_page.accumulated_time // 60, cook_page.accumulated_time % 60) }}</span>
+    </div>
+    <div class="kfw-recipe-card-foot">
+        <span class="progress-bar"><span class="progress-fill" id="cook-page-progress-fill" style="width: {{ cook_page.progress }}%"></span></span>
+        <span class="progress-percent" id="cook-page-progress-percent">{{ cook_page.progress }}%</span>
+    </div>
+</div>

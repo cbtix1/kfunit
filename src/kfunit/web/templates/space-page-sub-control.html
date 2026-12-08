@@ -1,0 +1,64 @@
+<fieldset class="sub-control-set groupbox">
+    <legend class="groupbox-title">명령 제어</legend>
+    <div class="sub-control-row">
+        <div class="sub-control-label">홈</div>
+        <div class="sub-control-pad"></div>
+        <button class="sub-control-go" hx-post="/api/mola/home" hx-swap="none" hx-disabled-elt=".sub-control-go, .slider-control-go">▶</button>
+    </div>
+    <div class="sub-control-row">
+        <div class="sub-control-label">내리기</div>
+        <div class="sub-control-option-label">프리셋</div>
+        <select name="preset" class="sub-control-include">
+            {% for i in range(0, 15) %}
+                <option value="{{ i }}" {% if i == 1 %}selected{% endif %}>{{ i }}</option>
+            {% endfor %}
+        </select>
+        <div class="sub-control-option-label">거리</div>
+        <input type="number" name="turn" min="0" max="90" step="1" value="85" class="sub-control-include">
+        <div class="sub-control-pad"></div>
+        <button class="sub-control-go" hx-post="/api/mola/down" hx-include=".sub-control-include" hx-swap="none" hx-disabled-elt=".sub-control-go, .slider-control-go">▶</button>
+    </div>
+    <div class="sub-control-row">
+        <div class="sub-control-label">올리기</div>
+        <div class="sub-control-option-label">프리셋</div>
+        <select name="preset" class="sub-control-include">
+            {% for i in range(0, 15) %}
+                <option value="{{ i }}" {% if i == 1 %}selected{% endif %}>{{ i }}</option>
+            {% endfor %}
+        </select>
+        <div class="sub-control-option-label">거리</div>
+        <input type="number" name="turn" min="0" max="90" step="1" value="85" class="sub-control-include">
+        <div class="sub-control-pad"></div>
+        <button class="sub-control-go" hx-post="/api/mola/up" hx-include=".sub-control-include" hx-swap="none" hx-disabled-elt=".sub-control-go, .slider-control-go">▶</button>
+    </div>
+    <div class="sub-control-row sub-control-zshake">
+        <div class="sub-control-label">흔들기</div>
+        <div class="sub-control-option-label">프리셋</div>
+        <select name="preset" class="sub-control-include">
+            {% for i in range(0, 15) %}
+                <option value="{{ i }}" {% if i == 3 %}selected{% endif %}>{{ i }}</option>
+            {% endfor %}
+        </select>
+        <div class="sub-control-option-label">횟수</div>
+        <input type="number" name="count" min="0" max="90" step="1" value="1" class="sub-control-include">
+        <div class="sub-control-option-label">세트</div>
+        <input type="number" name="set" min="0" max="90" step="1" value="1" class="sub-control-include">
+        <div class="sub-control-pad"></div>
+        <button class="sub-control-go" hx-post="/api/mola/zshake" hx-include=".sub-control-zshake .sub-control-include" hx-swap="none" hx-disabled-elt=".sub-control-go, .slider-control-go">▶</button>
+    </div>
+    <!-- <div class="sub-control-row">
+        <div class="sub-control-label">털기</div>
+        <div class="sub-control-option-label">프리셋</div>
+        <select name="preset" class="sub-control-include">
+            {% for i in range(0, 15) %}
+                <option value="{{ i }}" {% if i == 4 %}selected{% endif %}>{{ i }}</option>
+            {% endfor %}
+        </select>
+        <div class="sub-control-option-label">횟수</div>
+        <input type="number" name="count" min="0" max="90" step="1" value="1" class="sub-control-include">
+        <div class="sub-control-option-label">세트</div>
+        <input type="number" name="set" min="0" max="90" step="1" value="1" class="sub-control-include">
+        <div class="sub-control-pad"></div>
+        <button class="sub-control-go" hx-post="/api/mola/zshakeoff" hx-include=".sub-control-include" hx-swap="none" hx-disabled-elt=".sub-control-go, .slider-control-go">▶</button>
+    </div> -->
+</fieldset>

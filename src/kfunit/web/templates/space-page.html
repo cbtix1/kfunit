@@ -1,0 +1,210 @@
+{% extends "page-base.html" %}
+
+{% block head %}
+<style>
+    .groupbox {
+        background-color: var(--color-stage-card-bg);
+        border-radius: 10px;
+        border: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 1rem;
+        margin: 1rem;
+    }
+    .groupbox > legend{
+        font-weight: bold;
+        font-size: 1.4rem;
+        color: var(--color-mola-mola-bg);
+    }
+    .space-page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .space-page-row {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+    .space-page-row > div {
+        display:flex;
+        flex-direction: column;
+    }
+    .sub-control-set {
+        display: flex;
+        flex-direction: column;
+        border-radius: 5px;
+    }
+    .sub-control-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #ccc;
+        padding: 10px;
+        height: 2rem;
+        width: 40rem;
+        margin: 1rem;
+        background-color: var(--color-stage-card-bg);
+        color: var(--color-stage-card-fg);
+    }
+    .sub-control-row:last-child {
+        border-bottom: none;
+    }
+    .sub-control-row > div {
+        margin-right: 10px;
+    }
+    .sub-control-label {
+        font-weight: bold;
+        min-width: 80px;
+        font-size: 1.5rem;
+        margin-left: 1rem;
+    }
+    .sub-control-go {
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 3px;
+        padding: 5px 10px;
+        cursor: pointer;
+        margin-right: 1rem;
+    }
+    .sub-control-go:hover {
+        background-color: #0056b3;
+    }
+    .sub-control-go:disabled,
+    .slider-control-go:disabled {
+        background-color: #999;
+        color: #ddd;
+        cursor: not-allowed;
+    }
+    .sub-control-pad {
+        flex: 1;
+    }
+    .sub-control-row select {
+        margin: 0 0.5rem;
+        padding: 0.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 0.25rem;
+        width: 4rem;
+        text-align: center;
+    }
+    .sub-control-row input {
+        margin: 0 0.5rem;
+        padding: 0.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        width: 4rem;
+        text-align: center;
+    }
+    .slider-control {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        flex-grow: 1;
+    }
+    /* The CSS Styling */
+    .slider-control input[type="range"] {
+        /* Modern Standard */
+        writing-mode: vertical-lr; 
+        direction: rtl; /* Ensures the high value is at the top, low value at the bottom */
+        
+        /* Legacy Browser Support */
+        appearance: slider-vertical; /* Safari / Old Chrome */
+        
+        /* Layout Sizing */
+        width: 16px; 
+        padding: 0;
+        margin: 0;
+    }
+    .ruler {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .slider-container {
+        display: flex;
+        flex-direction: row;
+        flex-grow: 1;
+        height: 100%;
+    }
+    .slider-control-position-indicator {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+    }
+    .slider-control-go {
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 3px;
+        padding: 5px 10px;
+    }
+    .slider-control-go:hover {
+        background-color: #0056b3;
+    }
+    .slider-control-label {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }   
+
+    .total-view {
+        display: flex;
+        width: 55.5rem;
+        flex-direction: column;
+        flex-wrap: wrap;
+        height: 10rem;
+    }
+
+    .total-view-item {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        gap: 8px 16px;
+        break-inside: avoid;
+    }   
+
+    .total-view dl {
+        height: 100%;
+        margin: 0;
+        columns: 2;
+        column-fill: auto;
+        column-gap: 16px;
+        font-size: 0.75rem;
+    }
+
+    .total-view dt {
+        margin-bottom: 0.25rem;
+        display: flex;
+        flex-direction: row;
+        font-size: 0.75rem;
+    }
+
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="space-page">
+    <div class="space-page-row">
+        {% include 'space-page-sub-control.html' %}
+        {% include "space-page-slider-control.html" %}
+    </div>
+    <div class="space-page-row">
+        {% include 'space-page-total-view.html' %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/space-page.js') }}"></script>
+{% endblock %}

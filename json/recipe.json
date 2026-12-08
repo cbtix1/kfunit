@@ -1,0 +1,20 @@
+{
+    "recipes":
+    [
+        {
+            "name": "레시피01",
+            "steps":
+            [
+                {
+                    "type": "home",
+                    "comment": ""
+                },
+                {
+                    "type": "fry",
+                    "comment": "",
+                    "duration": 60
+                }
+            ]
+        }
+    ]
+}

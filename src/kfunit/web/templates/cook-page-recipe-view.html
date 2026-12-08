@@ -1,0 +1,6 @@
+<div class="recipe-view" id="recipe-view">
+    <div class="recipe-ticket modal-open-button">
+        <img src="{{ url_for('static', filename=(['img/doughnut-blueberry.svg', 'img/doughnut-chocolate.svg', 'img/doughnut-mint.svg', 'img/doughnut-pink.svg', 'img/doughnut-vanilla.svg'] | random)) }}" alt="Selected Recipe">
+        <div>{{ cook_page.recipe.name }}</div>
+    </div>
+</div>

@@ -1,0 +1,383 @@
+:root {
+    color-scheme: light;
+    --color-nav-bg: hsl(210, 30%, 20%);
+    --color-nav-link-bg: hsl(210, 30%, 99%);
+    --color-nav-link-text: hsl(210, 30%, 10%);
+
+    --color-mola-mola-bg: #80BDB6;
+    --color-mola-mola-bg-hsl: hsl(170, 30%, 60%);
+    --color-mola-mola-fg: #FFFBE4;
+    --color-mola-mola-fg-hsl: hsl(50, 100%, 95%);
+    --color-stage: hsl(210, 30%, 95%);
+    --color-stage-fg: hsl(210, 30%, 10%);
+    --color-stage-card-bg: hsl(210, 30%, 98%);
+
+    --color-interactive-white:  hsl(210, 30%, 98%);
+}
+
+@font-face {
+    font-family: "Pretendard Variable";
+    src: url("/static/font/PretendardVariable.woff2") format("woff2-variations");
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "NanumGothicCoding";
+    src: url("/static/font/NanumGothicCoding.ttf") format("ttf");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    display:flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    background-color: var(--color-mola-mola-bg);
+    color: var(--color-mola-mola-fg);
+}
+
+main {
+    display:flex;
+    flex-grow: 1;
+    flex-direction: column;
+    padding: 0;
+    background-color: var(--color-stage);
+    color: var(--color-stage-fg);
+    justify-content: center;
+}
+
+.flex-fill {
+    display:flex;
+    flex-grow: 1;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    padding-right: 1rem;
+}
+
+nav .nav-logo {
+    height: 2em;
+    margin-right: 1rem;
+    margin-left: 1rem;
+}
+
+nav a {
+    background-color: var(--color-mola-mola-bg);
+    color: var(--color-mola-mola-fg);
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    display: flex;
+    width: 5em;
+    height: 2em;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    text-align: center;
+}
+
+.nav-pad {
+    flex-grow: 1;
+}
+
+.globe-icon {
+    margin-left: 1rem;
+    margin-right: 0.5rem;
+}
+
+.lang-select-container {
+    display: flex;
+    align-items: center;
+}
+
+#lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-mola-mola-fg);
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 2rem;
+    padding: 0.4rem 2rem 0.4rem 1rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0L5 6L10 0Z' fill='%23FFFBE4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#lang-select:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+#lang-select:focus {
+    outline: none;
+    border-color: var(--color-mola-mola-fg);
+    box-shadow: 0 0 0 2px rgba(255, 251, 228, 0.35);
+}
+
+#lang-select option {
+    color: var(--color-mola-mola-fg);
+    background-color: var(--color-mola-mola-bg-hsl);
+}
+
+.device-selector {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 1rem;
+    background-color: var(--color-stage);
+    color: var(--color-stage-fg);
+}
+
+.device-selector span {
+    margin-bottom: 0.5rem;
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+    width: 10rem;
+    border-radius: 2rem;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    background-color: var(--color-stage-card-bg);
+    color: var(--color-stage-card-fg);
+}
+
+.cook-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+    background-color: var(--color-stage);
+    color: var(--color-stage-fg);
+}
+
+.cook-page-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.kfw-recipe-card {
+    display: flex;
+    padding: 1em;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-right: 1rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-width: 20rem;
+    min-height: 20rem;
+    background-color: var(--color-stage-card-bg);
+}
+
+.kfw-recipe-card .kfw-recipe-card-head {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.kfw-recipe-card .kfw-recipe-card-body {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+    align-items: center;
+    font-size: 5rem;
+    font-weight: 900;
+}
+
+.kfw-recipe-card .kfw-recipe-card-foot {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-bar {
+    display: flex;
+    flex-grow: 1;
+    height: 0.5rem;
+    background-color: var(--color-mola-mola-bg);
+    border-radius: 0.25rem;
+    margin-right: 0.5rem;
+}
+
+.progress-fill {
+    background-color: var(--color-mola-mola-fg);
+    border-radius: 0.25rem;
+    height: 100%;
+}
+
+.progress-percent {
+    display: flex;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+footer {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: right;
+    align-items: bottom;
+    background-color: var(--color-stage);
+    color: var(--color-stage-fg);
+    padding: 0;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer img {
+    display:flex;
+    max-height: 1rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.title-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--color-mola-mola-bg);
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.kfw-control {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.kfw-control button {
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--color-stage-card-bg);
+    color: var(--color-stage-card-fg);
+    cursor: pointer;
+    width: 10rem;
+}
+
+.modal {
+    flex-direction: column;
+    min-width: 20rem;
+    min-height: 10rem;
+    padding: 1rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: var(--color-stage-card-bg);
+    color: var(--color-stage-fg);
+}
+
+.modal.modal-recipe {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.modal[open] {
+    display: flex;
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal .modal-body {
+    flex-grow: 1;
+}
+
+.modal .modal-close-button {
+    align-self: flex-end;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--color-mola-mola-bg);
+    color: var(--color-mola-mola-fg);
+    cursor: pointer;
+}
+
+my-autonomous-element {
+    display: block;
+    width: 100%;
+    height: 100px;
+    background-color: var(--color-mola-mola-bg);
+    color: var(--color-mola-mola-fg);
+    border: 1px solid var(--color-mola-mola-fg);
+    border-radius: 0.25rem;
+    margin-top: 1rem;
+    text-align: center;
+    line-height: 100px;
+}
+
+.recipe-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 40rem;
+    flex-direction: row;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.recipe-list li {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    background-color: var(--color-stage-card-bg);
+    border-radius: 0.25rem;
+    display: flex;
+    align-items: center;
+    flex-direction:column;
+}
+
+.recipe-list li img {
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: 0.5rem;
+}
+
+.recipe-ticket {
+    display: flex;
+    flex-direction: column;
+    font-weight: 700;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--color-stage-fg);
+}
+
+.recipe-ticket img {
+    width: 5rem;
+    height: 5rem;
+}

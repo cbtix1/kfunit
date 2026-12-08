@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="title-screen">
+    <a href="{{ url_for('view.cook_page') }}">
+        <img src="{{ url_for('static', filename='img/molamola_logo.png') }}" alt="Title Image">
+    </a>
+</div>
+{% endblock %}

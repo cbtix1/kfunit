@@ -1,0 +1,37 @@
+<fieldset class="slider-control groupbox">
+    <legend class="groupbox-title">위치 제어</legend>
+    <div class="slider-container">
+        <input 
+            type="range" 
+            name="position" 
+            min="{{ model_space_page.slider_min }}" 
+            max="{{ model_space_page.slider_max }}" 
+            value="50" 
+            class="vertical-slider" 
+            orient="vertical" />
+        <div class="ruler">
+            <div>←{{ model_space_page.slider_max }}</div>
+            <div>←{{ model_space_page.slider_min }}</div>
+        </div>
+    </div>
+    <div class="slider-control-position-indicator">
+        <div class="slider-control-label">목표위치</div>
+        <output id="sliderValue">50</output>
+        <br>
+        <div>
+            <div class="slider-control-label">현재위치</div>
+            <output id="currentPosition"
+                    hx-get="/position-indicator"
+                    hx-trigger="load, every 250ms"
+                    hx-swap="innerHTML">
+                {{ model_space_page.current_position }}
+            </output>
+        </div>
+        <br>
+        <button class="slider-control-go"
+                hx-post="/api/movel"
+                hx-include=".vertical-slider"
+                hx-swap="none"
+                hx-disabled-elt=".sub-control-go, .slider-control-go">▶</button>
+    </div>
+</fieldset>

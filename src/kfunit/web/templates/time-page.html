@@ -1,0 +1,128 @@
+{% extends "page-base.html" %}
+
+{% block head %}
+<style>
+    .time-page {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .row {
+        display: flex;
+        gap: 10px;
+    }
+
+    .time-page button {
+        padding: 10px;
+        font-size: 16px;
+        width: 5rem;
+        background-color: #8f8f8f;
+    }
+
+    .time-page fieldset {
+        background-color: var(--color-stage-card-bg);
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .time-page fieldset legend {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .time-input {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .time-input button {
+        padding: 10px;
+        font-size: 16px;
+        width: 5rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .time-input .time-label {
+        font: 48px "NanumGothicCoding", monospace;
+        font-weight: bold;
+        color: #ff7878;
+        background-color: #1f1f1f;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .time-page-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        justify-content: center;
+    }
+    .arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+    }
+    .time-page .play-button, .time-page .stop-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        cursor: pointer;
+    }
+    .time-page-controls {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+    }   
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="time-page time-page-content"
+     hx-target="this"
+     hx-swap="outerHTML">
+    <div class="time-page-row">
+        <fieldset>
+            <legend>조리</legend>
+            <div class="time-input"
+                 hx-target="this"
+                 hx-swap="outerHTML"
+                >
+                <div class="time-label">
+                    {{ model_time_page.display_time }}
+                </div>
+                <div class="row">
+                    <button hx-post="/time-page-main" hx-vals='{"seconds":5}' hx-target=".time-page-content">5 초</button>
+                    <button hx-post="/time-page-main" hx-vals='{"seconds":10}' hx-target=".time-page-content">10 초</button>
+                    <button hx-post="/time-page-main" hx-vals='{"seconds":30}' hx-target=".time-page-content">30 초</button>
+                </div>
+                <div class="row">
+                    <button hx-post="/time-page-main" hx-vals='{"seconds":60}' hx-target=".time-page-content">1 분</button>
+                    <button hx-post="/time-page-main" hx-vals='{"seconds":300}' hx-target=".time-page-content">5 분</button>
+                    <button hx-post="/time-page-main" hx-vals='{"seconds":600}' hx-target=".time-page-content">10 분</button>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="time-page-row">
+        <fieldset class="time-page-controls">
+            <div class="play-button" hx-post="/time-page-content" hx-target=".time-page-content">▶</div>
+            <div class="stop-button" hx-post="/time-page-content" hx-target=".time-page-content">■</div>
+        </fieldset>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}

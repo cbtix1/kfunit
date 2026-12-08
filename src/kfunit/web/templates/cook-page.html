@@ -1,0 +1,33 @@
+{% extends "page-base.html" %}
+
+{% block main %}
+<div class="cook-page">
+    <div class="cook-page-row">
+        {% include "cook-page-status.html" %}
+        {% include "cook-page-recipe-view.html" %}
+    </div>
+</div>
+<dialog class="modal modal-recipe">
+    <div class="modal-body">
+        <ul class="recipe-list">
+            {% for recipe in cook_page.recipe_list %}
+            <li class="recipe-list-item"
+                hx-post="/api/select-recipe"
+                hx-vals='{"recipe_name": "{{ recipe.name }}"}'
+                hx-target="#recipe-view"
+                hx-swap="outerHTML">
+                <img src="{{ url_for('static', filename=(['img/doughnut-blueberry.svg', 'img/doughnut-chocolate.svg', 'img/doughnut-mint.svg', 'img/doughnut-pink.svg', 'img/doughnut-vanilla.svg'] | random)) }}" alt="{{ recipe.name }}">
+                <div>
+                    {{ recipe.name }}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <button class="modal-close-button">닫기</button>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/cook-page.js') }}"></script>
+{% endblock %}

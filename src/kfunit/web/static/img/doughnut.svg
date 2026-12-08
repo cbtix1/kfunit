@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Pink frosted doughnut icon</title>
+  <desc id="desc">A flat top-down doughnut with pink icing and pastel sprinkles.</desc>
+  <defs>
+    <mask id="ringMask">
+      <rect width="256" height="256" fill="#000"/>
+      <circle cx="128" cy="128" r="116" fill="#fff"/>
+      <circle cx="128" cy="128" r="42" fill="#000"/>
+    </mask>
+    <clipPath id="icingClip">
+      <path d="M127 24c18-4 39-2 52 8 10 7 11 20 22 25 9 5 23 4 32 14 9 10 11 24 16 35 5 12 13 22 12 37-1 13-6 24-5 37 1 16-4 28-14 39-9 10-18 22-31 28-13 7-28 7-41 13-13 6-26 14-42 12-15-1-27-9-42-12-14-3-28-4-38-14-10-10-14-24-23-36-8-11-17-22-17-37 0-13 5-26 2-39-3-14-7-27 0-40 7-12 18-20 23-33 5-12 7-27 18-37 10-9 24-13 36-21 12-8 22-18 36-22 15-4 31 0 44-3Z"/>
+    </clipPath>
+  </defs>
+
+  <g mask="url(#ringMask)">
+    <circle cx="128" cy="128" r="116" fill="#EFC79F"/>
+    <path fill="#F978AE" d="M127 24c18-4 39-2 52 8 10 7 11 20 22 25 9 5 23 4 32 14 9 10 11 24 16 35 5 12 13 22 12 37-1 13-6 24-5 37 1 16-4 28-14 39-9 10-18 22-31 28-13 7-28 7-41 13-13 6-26 14-42 12-15-1-27-9-42-12-14-3-28-4-38-14-10-10-14-24-23-36-8-11-17-22-17-37 0-13 5-26 2-39-3-14-7-27 0-40 7-12 18-20 23-33 5-12 7-27 18-37 10-9 24-13 36-21 12-8 22-18 36-22 15-4 31 0 44-3Z"/>
+
+    <g clip-path="url(#icingClip)">
+      <g fill="#E83FB4">
+        <rect x="67" y="66" width="28" height="10" rx="5" transform="rotate(-1 81 71)"/>
+        <rect x="124" y="65" width="29" height="10" rx="5" transform="rotate(28 138.5 70)"/>
+        <rect x="194" y="130" width="27" height="10" rx="5" transform="rotate(-5 207.5 135)"/>
+        <rect x="104" y="188" width="26" height="10" rx="5" transform="rotate(-58 117 193)"/>
+        <rect x="29" y="149" width="28" height="10" rx="5" transform="rotate(63 43 154)"/>
+      </g>
+      <g fill="#AB82DE">
+        <rect x="67" y="38" width="28" height="10" rx="5" transform="rotate(-63 81 43)"/>
+        <rect x="163" y="70" width="27" height="10" rx="5" transform="rotate(-49 176.5 75)"/>
+        <rect x="211" y="94" width="27" height="10" rx="5" transform="rotate(-62 224.5 99)"/>
+        <rect x="180" y="186" width="26" height="10" rx="5" transform="rotate(-66 193 191)"/>
+        <rect x="138" y="207" width="27" height="10" rx="5" transform="rotate(44 151.5 212)"/>
+        <rect x="52" y="167" width="29" height="10" rx="5" transform="rotate(-12 66.5 172)"/>
+      </g>
+      <g fill="#53CADF">
+        <rect x="91" y="45" width="27" height="10" rx="5" transform="rotate(62 104.5 50)"/>
+        <rect x="39" y="78" width="30" height="10" rx="5" transform="rotate(-79 54 83)"/>
+        <rect x="181" y="94" width="29" height="10" rx="5" transform="rotate(69 195.5 99)"/>
+        <rect x="177" y="151" width="28" height="10" rx="5" transform="rotate(82 191 156)"/>
+        <rect x="76" y="190" width="28" height="10" rx="5" transform="rotate(-68 90 195)"/>
+      </g>
+      <g fill="#50CE82">
+        <rect x="135" y="38" width="28" height="10" rx="5" transform="rotate(68 149 43)"/>
+        <rect x="58" y="98" width="29" height="10" rx="5" transform="rotate(-58 72.5 103)"/>
+        <rect x="21" y="105" width="30" height="10" rx="5" transform="rotate(-59 36 110)"/>
+        <rect x="202" y="149" width="29" height="10" rx="5" transform="rotate(79 216.5 154)"/>
+        <rect x="148" y="178" width="28" height="10" rx="5" transform="rotate(10 162 183)"/>
+        <rect x="52" y="190" width="28" height="10" rx="5" transform="rotate(-43 66 195)"/>
+      </g>
+      <g fill="#FFF474">
+        <rect x="99" y="33" width="31" height="10" rx="5" transform="rotate(11 114.5 38)"/>
+        <rect x="185" y="73" width="29" height="10" rx="5" transform="rotate(12 199.5 78)"/>
+        <rect x="45" y="130" width="27" height="10" rx="5"/>
+        <rect x="95" y="219" width="28" height="10" rx="5" transform="rotate(22 109 224)"/>
+      </g>
+    </g>
+  </g>
+</svg>
