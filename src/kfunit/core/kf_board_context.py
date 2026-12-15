@@ -130,6 +130,15 @@ class KFBoardContext:
             self.transaction_id = self.transaction_id + 1
             return val
 
+    def set_preset(self, preset: int, value: PresetValue):
+        with self._lock:
+            response = UnitControl.set_preset(
+                self.sock, self.transaction_id, preset, value
+            )
+
+            self.transaction_id = self.transaction_id + 1
+            return response
+
     def send_command(self, command: bytes):
         with self._lock:
             UnitControl.send_command(self.sock, self.transaction_id, command)

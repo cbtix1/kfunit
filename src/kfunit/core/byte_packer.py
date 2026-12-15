@@ -55,3 +55,7 @@ class BytePacker:
     @staticmethod
     def pack_stop_command() -> bytes:
         return struct.pack(">BB", 0xF0, 0x00)
+
+    @staticmethod
+    def pack_preset(vel: int, vel_max: int, acc: int, acc_max: int, dec: int, dec_max: int) -> bytes:
+        return struct.pack(">6H", vel, vel_max, acc, acc_max, dec, dec_max)

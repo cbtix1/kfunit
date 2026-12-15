@@ -301,6 +301,50 @@ class UnitControl:
         dec_max = int.from_bytes(b[19:21], byteorder='big')
         return PresetValue(vel, vel_max, acc, acc_max, dec, dec_max)
 
+    @staticmethod
+    def set_preset(
+        sock: socket,
+        transaction_id: int,
+        preset: int,
+        value: PresetValue
+    ):
+        if type(preset) is not int or preset not in range(1,7):
+            raise ValueError("Invalid preset number")
+
+        values = (value.vel, value.vel_max, value.acc, value.acc_max, value.dec, value.dec_max)
+
+        for v in values:
+            if type(v) is not int or not 0 <= v <= 65535:
+                raise ValueError("Invalid preset value")
+        
+        register_count = 6
+        start_address = 0x0092 + (preset - 1) * register_count
+
+        response = send_write_multiple_registers_request(
+            sock,
+            transaction_id=transaction_id,
+            start_address=start_address,
+            data= ValueFactory.set_preset(value.vel, value.vel_max, value.acc, value.acc_max, value.dec, value.dec_max)
+        )
+
+        if len(response) != 12:
+            raise RuntimeError("Invaild preset response length")
+
+        response_address = int.from_bytes(
+            response[8:10], byteorder="big"
+        )
+
+        response_count = int.from_bytes(
+            response[10:12], byteorder="big"
+        )
+
+        if response_address != start_address:
+            raise RuntimeError("Preset address mismatch")
+        if response_count != register_count:
+            raise RuntimeError("Preset register count mismatch")
+
+        return response
+
     def send_command(sock : socket, transaction_id : int, command : bytes):
         """
         Send a command to the controller.

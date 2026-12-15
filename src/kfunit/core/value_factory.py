@@ -44,3 +44,7 @@ class ValueFactory:
     @staticmethod
     def create_zshake_off_command(device = 1, unit = 1, preset = 1, count = 2, set = 2) -> bytes:
         return bp.pack_target(device, unit) + bp.pack_zshake_off_command(preset, count, set) + CMD_END_PACKET
+
+    @staticmethod
+    def set_preset(vel: int, vel_max: int, acc: int, acc_max: int, dec: int, dec_max: int) -> bytes:
+        return bp.pack_preset(vel, vel_max, acc, acc_max, dec, dec_max)
