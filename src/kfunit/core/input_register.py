@@ -112,5 +112,6 @@ def get_input_register(sock, transaction_id, label, verbose=False):
         return ret
     except Exception as e:
         print("Error:", e)
+        raise
 
     return None

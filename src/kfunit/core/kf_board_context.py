@@ -1,3 +1,6 @@
+# pcb ip 수정용
+import socks
+
 import socket
 import sys
 import threading
@@ -5,15 +8,28 @@ import time
 from kfunit.core.board_control import BoardControl
 from kfunit.core.unit_control import PresetValue, UnitControl, UnitReadData
 
-DEFAULT_CONTROLLER_IP = "192.168.1.201"
+DEFAULT_CONTROLLER_IP = "192.168.1.202"
 DEFAULT_MODBUS_PORT = 502
 
 class KFBoardContext:
-    def __init__(self, modbus_ip: str = DEFAULT_CONTROLLER_IP, modbus_port: int = DEFAULT_MODBUS_PORT):
+    def __init__(
+            self,
+            modbus_ip: str = DEFAULT_CONTROLLER_IP, 
+            modbus_port: int = DEFAULT_MODBUS_PORT,
+            *,
+            proxy_ip: str | None = None,
+            proxy_port: int = 1080
+        ):
+
         self.sock : socket = None
         self.transaction_id : int = 1
+        
         self.modbus_ip : str = modbus_ip
         self.modbus_port : int = modbus_port
+
+        self.proxy_ip: str | None = proxy_ip
+        self.proxy_port: int = proxy_port
+        
         self._lock = threading.Lock()
 
     def __enter__(self):
@@ -32,13 +48,33 @@ class KFBoardContext:
         with self._lock:
             if not self.validate_socket():
                 self.close_connection()
-                self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+                if self.proxy_ip is None:
+                    self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                else:
+                    self.sock = socks.socksocket(socket.AF_INET, socket.SOCK_STREAM)
+                    self.sock.set_proxy(
+                        socks.SOCKS5,
+                        self.proxy_ip,
+                        self.proxy_port
+                    )
+
                 self.sock.settimeout(5)
+
                 try:
                     self.sock.connect((self.modbus_ip, self.modbus_port))
                 except OSError:
                     self.close_connection()
                     raise
+
+                # 기존
+                # self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                # self.sock.settimeout(5)
+                # try:
+                #     self.sock.connect((self.modbus_ip, self.modbus_port))
+                # except OSError:
+                #     self.close_connection()
+                #     raise
 
     def close_connection(self):
         if self.sock:
@@ -108,6 +144,12 @@ class KFBoardContext:
             units = UnitControl.get_cylinder_read_data(self.sock, self.transaction_id)
             self.transaction_id = self.transaction_id + 1
             return units[unit - 1]
+
+    def get_all_cylinder_read_data(self) -> list[UnitReadData]:
+        with self._lock:
+            units = UnitControl.get_cylinder_read_data(self.sock, self.transaction_id)
+            self.transaction_id = self.transaction_id + 1
+        return units
 
     def block_until_done(self, device, unit, poll_interval: float = 0.5):
         while True:
@@ -249,5 +291,30 @@ class KFBoardContext:
             self.transaction_id = self.transaction_id + 1
             return val
 
-    
+    def set_board_ip(self, third: int, fourth: int):
+        with self._lock:
+            BoardControl.set_device_ip(self.sock, self.transaction_id, third, fourth)
+            self.transaction_id = self.transaction_id + 1
 
+    def set_device_number(self, num:int):
+        with self._lock:
+            BoardControl.set_device_number(self.sock, self.transaction_id, num)
+            self.transaction_id = self.transaction_id + 1
+
+    def set_device_reset(self):
+        with self._lock:
+            try:
+                BoardControl.set_device_reset(self.sock, self.transaction_id)
+            except TimeoutError:
+                print("Device reset response timed out")
+            finally:
+                self.transaction_id = self.transaction_id + 1
+                self.close_connection()
+
+    def get_device_type(self):
+        with self._lock:
+            val = BoardControl.get_device_type(self.sock, self.transaction_id)
+            self.transaction_id = self.transaction_id + 1
+            return val
+        
+        

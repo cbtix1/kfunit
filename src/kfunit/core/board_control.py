@@ -2,10 +2,12 @@ from kfunit.core.modbus_tool import (
     send_read_input_registers_request,
     send_write_single_register_request
 )
+from kfunit.core.byte_packer import BytePacker
 from socket import socket
 
 class BoardControl:
     # IR (INPUT REGISTER)
+    ADDR_IR_DEVICE_TYPE = 0x01
     ADDR_IR_AMP_CONFIG = 0x80
     ADDR_IR_AMP_STOP_CONFIG = 0x81
     ADDR_IR_MICROSTEP = 0x82
@@ -25,6 +27,9 @@ class BoardControl:
     ADDR_HR_ORIGIN_OFFSET = 0x86
     ADDR_HR_TEMP_SENSOR_COMPENSATION = 0x87
     ADDR_HR_BOOT_HOMING = 0x88
+    ADDR_HR_IP = 0x02
+    ADDR_HR_DEVICE_NUMBER = 0x00
+    ADDR_HR_DEVICE_RESET = 0x03
 
     # -- amp config
     @staticmethod
@@ -190,4 +195,46 @@ class BoardControl:
         bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_BOOT_HOMING, 1)
         return int.from_bytes(bytes[9:11], byteorder="big")
 
+    @staticmethod
+    def set_device_ip(sock: socket, transaction_id: int, third: int, fourth: int):
+        """
+        Set the board static IP address.
+        192.168.third.fourth
+        """
+
+        if third < 1 or fourth < 1:
+            raise ValueError("The IP address must be greater than or equal to 1.")
+        if third > 255 or fourth > 255:
+            raise ValueError("The IP address must be less than or equal to 255.")
+        
+        ary = BytePacker.pack_ip(third, fourth)
+        value = int.from_bytes(ary)
+        print(ary)
+        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_IP, value)
+
+    @staticmethod
+    def set_device_number(sock: socket, transaction_id, num: int):
+        """ 
+        Set the device number
+        The device number is either 1 or 2.
+        """
+        if not num in [1,2]:
+            raise ValueError("The device number is either 1 or 2")
+
+        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_DEVICE_NUMBER, num)
+
+    @staticmethod
+    def set_device_reset(sock: socket, transaction_id: int):
+        """
+        Set the device reset
+        """
+        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_DEVICE_RESET, 1)
+
+    @staticmethod
+    def get_device_type(sock: socket, transaction_id: int):
+        """
+        Get the device type
+        """
+        bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_DEVICE_TYPE, 1)
+        return int.from_bytes(bytes[9:11], byteorder="big")
         

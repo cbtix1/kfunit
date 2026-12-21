@@ -6,7 +6,19 @@ def main():
     parser.add_argument("--dry", action="store_true", help="Dry run, do not send command.")
     parser.add_argument("--controller-ip", type=str, default=DEFAULT_CONTROLLER_IP, help="IP address of the controller.")
     parser.add_argument("--modbus-port", type=int, default=DEFAULT_MODBUS_PORT, help="Modbus port of the controller.")
+    parser.add_argument(
+        "--proxy-ip",
+        type=str,
+        default=None,
+        help="SOCKS5 proxy IP address"
+    )
 
+    parser.add_argument(
+        "--proxy-port",
+        type=int,
+        default=1080,
+        help="SOCKS5 proxy port"
+    )
     subparsers = parser.add_subparsers(dest="command", required=True, help="Command to send to the controller.")
 
     home_parser = subparsers.add_parser("home", help="Send home command.")
@@ -67,6 +79,7 @@ def main():
     get_subparsers.add_parser("origin_offset", help="Get origin offset; unit: 0.1 turn; valid: controller-defined integer; default: 0.")
     get_subparsers.add_parser("temperature_sensor_compensation", help="Get temperature compensation; unit: 0.01 C; valid: non-negative integer; default: 0.")
     get_subparsers.add_parser("boot_homing", help="Get boot homing; valid: 0 or 1; default: 1.")
+    get_subparsers.add_parser("device_type")
 
     set_parser = subparsers.add_parser("set", help="Set a board property.")
     set_subparsers = set_parser.add_subparsers(dest="target", required=True, help="target to set value.")
@@ -91,11 +104,17 @@ def main():
     temperature_sensor_compensation_set_parser.add_argument("value", type=int, help="Compensation in 0.01 C; valid: non-negative integer; default: 0.")
     boot_homing_set_parser = set_subparsers.add_parser("boot_homing", help="Set boot homing; valid: 0 or 1; default: 1.")
     boot_homing_set_parser.add_argument("value", type=int, help="Use 0 to disable or 1 to enable; default: 1.")
+    ip_parser = set_subparsers.add_parser("ip")
+    ip_parser.add_argument("third", type=int)
+    ip_parser.add_argument("fourth", type=int)
+    device_number_set_parser = set_subparsers.add_parser("device_number")
+    device_number_set_parser.add_argument("num", type=int)
+    device_reset_parser = set_subparsers.add_parser("device_reset")
 
-    demo_parser = subparsers.add_parser("demo", help="Run the donut fryer demo.")
+    # demo_parser = set_subparsers.add_parser("demo", help="Run the donut fryer demo.")
     
     ns : argparse.Namespace = parser.parse_args()
-    with KFBoardContext(modbus_ip=ns.controller_ip, modbus_port=ns.modbus_port) as kf:
+    with KFBoardContext(modbus_ip=ns.controller_ip, modbus_port=ns.modbus_port, proxy_ip=ns.proxy_ip, proxy_port=ns.proxy_port) as kf:
         if ns.command == "home":
             kf.home(device=ns.device, unit=ns.unit)
         elif ns.command == "up":
@@ -129,6 +148,8 @@ def main():
                 print(kf.get_temperature_sensor_compensation())
             elif ns.target == "boot_homing":
                 print(kf.get_boot_homing())
+            elif ns.target == "device_type":
+                print(kf.get_device_type())
         elif ns.command == "set":
             if ns.target == "amp_config":
                 if ns.value < 0:
@@ -176,6 +197,12 @@ def main():
                 if not ns.value in [0, 1]:
                     raise ValueError("boot_homing value must be 0 or 1. 1 enables boot homing")
                 kf.set_boot_homing(ns.value)
+            elif ns.target == "ip":
+                kf.set_board_ip(ns.third, ns.fourth)
+            elif ns.target == "device_number":
+                kf.set_device_number(ns.num)
+            elif ns.target == "device_reset":
+                kf.set_device_reset()
         elif ns.command == "gui":
             from kfunit.gui.main_window import main as gui_main
             gui_main()

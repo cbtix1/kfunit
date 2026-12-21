@@ -59,3 +59,7 @@ class BytePacker:
     @staticmethod
     def pack_preset(vel: int, vel_max: int, acc: int, acc_max: int, dec: int, dec_max: int) -> bytes:
         return struct.pack(">6H", vel, vel_max, acc, acc_max, dec, dec_max)
+
+    @staticmethod
+    def pack_ip(third:int, fourth:int) -> bytes:
+        return struct.pack(">BB", third, fourth)

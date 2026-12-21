@@ -50,10 +50,10 @@ def pack_write_single_register_request(transaction_id, unit_id, register_address
         value,
     )
 
-def pack_write_multiple_registers_request(transaction_id, unit_id, start_address, data):
+def validate_write_multiple_register_data(data: bytes) -> int:
     if not data:
-        raise ValueError("Register data cannot be empty")
-
+            raise ValueError("Register data cannot be empty")
+    
     if len(data) % 2 != 0:
         raise ValueError(
             f"Register data must have an even length, got {len(data)} bytes"
@@ -66,6 +66,13 @@ def pack_write_multiple_registers_request(transaction_id, unit_id, start_address
         raise ValueError(
             f"Too many registers: {register_count}; maximum is 123"
         )
+
+    return register_count
+
+
+def pack_write_multiple_registers_request(transaction_id, unit_id, start_address, data):
+
+    register_count = validate_write_multiple_register_data(data)
 
     byte_count = len(data)
     header = struct.pack(
