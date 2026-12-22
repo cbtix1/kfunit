@@ -7,7 +7,10 @@ from socket import socket
 
 class BoardControl:
     # IR (INPUT REGISTER)
+    ADDR_IR_DEVICE_NUMBER = 0x00
     ADDR_IR_DEVICE_TYPE = 0x01
+    ADDR_IR_DEVICE_STATIC_IP = 0x02
+    ADDR_IR_FIRMWARE_VERSION = 0x03
     ADDR_IR_AMP_CONFIG = 0x80
     ADDR_IR_AMP_STOP_CONFIG = 0x81
     ADDR_IR_MICROSTEP = 0x82
@@ -18,6 +21,11 @@ class BoardControl:
     ADDR_IR_TEMP_SENSOR_COMPENSATION = 0x87
     ADDR_IR_BOOT_HOMING = 0x88
     # HR (HOLDING REGISTER)
+    ADDR_HR_DEVICE_NUMBER = 0x00
+    ADDR_HR_DEVICE_TYPE = 0x01
+    ADDR_HR_DEVICE_STATIC_IP = 0x02
+    ADDR_HR_DEVICE_RESET = 0x03
+    
     ADDR_HR_AMP_CONFIG = 0x80
     ADDR_HR_AMP_STOP_CONFIG = 0x81
     ADDR_HR_MICROSTEP = 0x82
@@ -27,10 +35,7 @@ class BoardControl:
     ADDR_HR_ORIGIN_OFFSET = 0x86
     ADDR_HR_TEMP_SENSOR_COMPENSATION = 0x87
     ADDR_HR_BOOT_HOMING = 0x88
-    ADDR_HR_IP = 0x02
-    ADDR_HR_DEVICE_NUMBER = 0x00
-    ADDR_HR_DEVICE_RESET = 0x03
-
+    
     # -- amp config
     @staticmethod
     def set_amp_config(sock: socket, transaction_id: int, amp: int):
@@ -195,6 +200,47 @@ class BoardControl:
         bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_BOOT_HOMING, 1)
         return int.from_bytes(bytes[9:11], byteorder="big")
 
+    # -- device number
+    @staticmethod
+    def set_device_number(sock: socket, transaction_id, num: int):
+        """ 
+        Set the device number
+        The device number is either 1 or 2.
+        """
+        if not num in [1,2]:
+            raise ValueError("The device number is either 1 or 2")
+
+        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_DEVICE_NUMBER, num)
+
+    @staticmethod
+    def get_device_number(sock: socket, transaction_id: int):
+        """
+        Get the device type
+        """
+        bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_DEVICE_NUMBER, 1)
+        return int.from_bytes(bytes[9:11], byteorder="big")
+
+    # -- device type
+    @staticmethod
+    def set_device_type(sock: socket, transaction_id: int, num: int):
+        """
+        Set the device type
+        The device type is either 1 or 2
+        """
+        if not num in [1,2]:
+            raise ValueError("The device type is either 1 or 2")
+        
+        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_DEVICE_TYPE, num)
+        
+    @staticmethod
+    def get_device_type(sock: socket, transaction_id: int):
+        """
+        Get the device type
+        """
+        bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_DEVICE_TYPE, 1)
+        return int.from_bytes(bytes[9:11], byteorder="big")
+
+    # -- device ip
     @staticmethod
     def set_device_ip(sock: socket, transaction_id: int, third: int, fourth: int):
         """
@@ -210,19 +256,17 @@ class BoardControl:
         ary = BytePacker.pack_ip(third, fourth)
         value = int.from_bytes(ary)
         print(ary)
-        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_IP, value)
+        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_DEVICE_STATIC_IP, value)
 
     @staticmethod
-    def set_device_number(sock: socket, transaction_id, num: int):
-        """ 
-        Set the device number
-        The device number is either 1 or 2.
+    def get_device_ip(sock: socket, transaction_id: int):
         """
-        if not num in [1,2]:
-            raise ValueError("The device number is either 1 or 2")
+        Get the device ip
+        """
+        bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_DEVICE_STATIC_IP, 1)
+        return f"192.168.{bytes[9]}.{bytes[10]}"
 
-        send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_DEVICE_NUMBER, num)
-
+    # -- device reset
     @staticmethod
     def set_device_reset(sock: socket, transaction_id: int):
         """
@@ -230,11 +274,13 @@ class BoardControl:
         """
         send_write_single_register_request(sock, transaction_id, BoardControl.ADDR_HR_DEVICE_RESET, 1)
 
+    # -- firmware version
     @staticmethod
-    def get_device_type(sock: socket, transaction_id: int):
+    def get_firmware_version(sock: socket, transaction_id: int):
+        """ 
+        Get the firmware version
         """
-        Get the device type
-        """
-        bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_DEVICE_TYPE, 1)
-        return int.from_bytes(bytes[9:11], byteorder="big")
+        bytes = send_read_input_registers_request(sock, transaction_id, BoardControl.ADDR_IR_FIRMWARE_VERSION, 1)
+        return int.from_bytes(bytes[9:11], byteorder="big") / 100
+    
         

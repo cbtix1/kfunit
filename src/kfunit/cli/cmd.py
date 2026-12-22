@@ -12,37 +12,43 @@ def main():
         default=None,
         help="SOCKS5 proxy IP address"
     )
-
     parser.add_argument(
         "--proxy-port",
         type=int,
         default=1080,
         help="SOCKS5 proxy port"
     )
+    
     subparsers = parser.add_subparsers(dest="command", required=True, help="Command to send to the controller.")
 
+    # home
     home_parser = subparsers.add_parser("home", help="Send home command.")
     home_parser.add_argument("device", type=int, help="Device number.")
     home_parser.add_argument("unit", type=int, help="Unit number.")
 
+    # up
     up_parser = subparsers.add_parser("up", help="Send up command.")
     up_parser.add_argument("device", type=int, help="Device number.")
     up_parser.add_argument("unit", type=int, help="Unit number.")
     up_parser.add_argument("preset", type=int, help="Preset value.")
     up_parser.add_argument("turns", type=int, help="Number of turns.")
 
+    # down
     down_parser = subparsers.add_parser("down", help="Send down command.")
     down_parser.add_argument("device", type=int, help="Device number.")
     down_parser.add_argument("unit", type=int, help="Unit number.")
     down_parser.add_argument("preset", type=int, help="Preset value.")
     down_parser.add_argument("turns", type=int, help="Number of turns.")
 
+    # set maximum range
     range_parser = subparsers.add_parser("set_maximum_range", help="Set the maximum range for the device.")
     range_parser.add_argument("turns", type=int, help="Maximum range value (10 means 1 full turn).")
 
+    # dump
     dump_parser = subparsers.add_parser("dump", help="Dump the current state of the device.")
     dump_parser.add_argument("device", type=int, help="Device number.")
 
+    # yshake
     yshake_parser = subparsers.add_parser("yshake", help="Send yshake command.")
     yshake_parser.add_argument("device", type=int, help="Device number.")
     yshake_parser.add_argument("unit", type=int, help="Unit number.")
@@ -50,6 +56,7 @@ def main():
     yshake_parser.add_argument("count", type=int, help="Count value.")
     yshake_parser.add_argument("set", type=int, help="Set value.")
 
+    # zshake
     zshake_parser = subparsers.add_parser("zshake", help="Send zshake command.")
     zshake_parser.add_argument("device", type=int, help="Device number.")
     zshake_parser.add_argument("unit", type=int, help="Unit number.")
@@ -57,6 +64,7 @@ def main():
     zshake_parser.add_argument("count", type=int, help="Count value.")
     zshake_parser.add_argument("set", type=int, help="Set value.")
 
+    # zshake off
     zshake_off_parser = subparsers.add_parser("zshake_off", help="Send zshake_off command.")
     zshake_off_parser.add_argument("device", type=int, help="Device number.")
     zshake_off_parser.add_argument("unit", type=int, help="Unit number.")
@@ -64,10 +72,12 @@ def main():
     zshake_off_parser.add_argument("count", type=int, help="Count value.")
     zshake_off_parser.add_argument("set", type=int, help="Set value.")
 
+    # gui
     gui_parser = subparsers.add_parser("gui", help="Launch the GUI.")
     calib_parser = subparsers.add_parser("calib", help="Launch the calibration GUI.")
     calib2_parser = subparsers.add_parser("calib2", help="Launch the second calibration GUI.")
 
+    # get
     get_parser = subparsers.add_parser("get", help="Get a board property.")
     get_subparsers = get_parser.add_subparsers(dest="target", required=True, help="target to get value.")
     get_subparsers.add_parser("amp_config", help="Get amplifier current; unit: mA; valid: 0-4500; default: 3000.")
@@ -79,8 +89,12 @@ def main():
     get_subparsers.add_parser("origin_offset", help="Get origin offset; unit: 0.1 turn; valid: controller-defined integer; default: 0.")
     get_subparsers.add_parser("temperature_sensor_compensation", help="Get temperature compensation; unit: 0.01 C; valid: non-negative integer; default: 0.")
     get_subparsers.add_parser("boot_homing", help="Get boot homing; valid: 0 or 1; default: 1.")
+    get_subparsers.add_parser("device_number")
     get_subparsers.add_parser("device_type")
+    get_subparsers.add_parser("ip")
+    get_subparsers.add_parser("firmware")
 
+    # set
     set_parser = subparsers.add_parser("set", help="Set a board property.")
     set_subparsers = set_parser.add_subparsers(dest="target", required=True, help="target to set value.")
     amp_config_set_parser = set_subparsers.add_parser("amp_config", help="Set amplifier current; unit: mA; valid: 0-4500; default: 3000.")
@@ -148,8 +162,15 @@ def main():
                 print(kf.get_temperature_sensor_compensation())
             elif ns.target == "boot_homing":
                 print(kf.get_boot_homing())
+            elif ns.target == "device_number":
+                print(kf.get_device_number())
             elif ns.target == "device_type":
                 print(kf.get_device_type())
+            elif ns.target == "ip":
+                print(kf.get_device_ip())
+            elif ns.target == "firmware":
+                print(kf.get_firmware_version())
+
         elif ns.command == "set":
             if ns.target == "amp_config":
                 if ns.value < 0:

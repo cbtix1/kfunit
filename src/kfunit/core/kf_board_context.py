@@ -316,5 +316,22 @@ class KFBoardContext:
             val = BoardControl.get_device_type(self.sock, self.transaction_id)
             self.transaction_id = self.transaction_id + 1
             return val
-        
+
+    def get_device_number(self):
+        with self._lock:
+            val = BoardControl.get_device_number(self.sock, self.transaction_id)
+            self.transaction_id = self.transaction_id + 1
+            return val
+
+    def get_device_ip(self):
+        with self._lock:
+            val = BoardControl.get_device_ip(self.sock, self.transaction_id)
+            self.transaction_id = self.transaction_id + 1
+            return val
+
+    def get_firmware_version(self):
+        with self._lock:
+            val = BoardControl.get_firmware_version(self.sock, self.transaction_id)
+            self.transaction_id = self.transaction_id + 1
+            return val
         
