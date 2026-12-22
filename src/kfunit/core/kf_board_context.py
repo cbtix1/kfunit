@@ -186,6 +186,11 @@ class KFBoardContext:
             UnitControl.send_command(self.sock, self.transaction_id, command)
             self.transaction_id = self.transaction_id + 1
 
+    def send_multiple_command(self, device: int, unit: int, steps: list[dict]):
+        with self._lock:
+            UnitControl.send_multiple_command(self.sock, self.transaction_id, device, unit, steps)
+            self.transaction_id = self.transaction_id + 1
+
     def set_amp_config(self, amp: int):
         with self._lock:
             BoardControl.set_amp_config(self.sock, self.transaction_id, amp)
@@ -334,4 +339,5 @@ class KFBoardContext:
             val = BoardControl.get_firmware_version(self.sock, self.transaction_id)
             self.transaction_id = self.transaction_id + 1
             return val
-        
+
+    

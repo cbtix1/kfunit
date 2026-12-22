@@ -48,3 +48,45 @@ class ValueFactory:
     @staticmethod
     def set_preset(vel: int, vel_max: int, acc: int, acc_max: int, dec: int, dec_max: int) -> bytes:
         return bp.pack_preset(vel, vel_max, acc, acc_max, dec, dec_max)
+
+    @staticmethod
+    def create_multiple_command(device: int, unit: int, steps: list[dict]) -> bytes:
+        command = bp.pack_target(device, unit)
+
+        for index, step in enumerate(steps, start=1):
+            if not isinstance(step, dict):
+                raise ValueError(f"Invalid step at sequence {index}")
+
+            action = step.get("action")
+
+            if action == "home":
+                command += bp.pack_home_command()
+
+            elif action == "up":
+                command += bp.pack_up_command(step["preset"], step["distance"])
+
+            elif action == "down":
+                command += bp.pack_down_command(step["preset"], step["distance"])
+
+            elif action == "zshake":
+                command += bp.pack_zshake_command(step["preset"], step["count"], step["set"])
+
+            elif action == "zshake_off":
+                command += bp.pack_zshake_off_command(step["preset"], step["count"], step["set"])
+
+            elif action == "yshake":
+                command += bp.pack_yshake_command(step["preset"], step["count"], step["set"])
+
+            elif action == "wait":
+                command += bp.pack_wait_command(step["duration"])
+
+            else:
+                raise ValueError(f"Unsupported action at sequence {index} : {action}")
+
+        command += CMD_END_PACKET
+
+        if len(command) // 2 > 123:
+            raise ValueError("Multiple command exceeds Modbus register limit")
+
+        return command
+                            

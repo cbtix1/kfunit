@@ -388,3 +388,17 @@ class UnitControl:
             data=ValueFactory.create_wait_command(device, unit, five_seconds)
         )
     
+
+    @staticmethod
+    def send_multiple_command(
+        sock: socket,
+        transaction_id: int, 
+        device: int,
+        unit: int,
+        steps: list[dict]
+    ):
+        """ Send multiple motion steps as a single command"""
+
+        command = ValueFactory.create_multiple_command(device=device, unit=unit, steps=steps)
+
+        UnitControl.send_command(sock, transaction_id, command)
