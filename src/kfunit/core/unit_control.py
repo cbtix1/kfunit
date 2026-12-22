@@ -320,7 +320,13 @@ class UnitControl:
                 raise ValueError("Invalid preset value")
         
         register_count = 6
-        start_address = 0x0092 + (preset - 1) * register_count
+
+        # default preset
+        if preset == 0:
+            start_address = 0x008A
+        # 1~14 preset
+        else:
+            start_address = 0x0092 + (preset - 1) * register_count
 
         response = send_write_multiple_registers_request(
             sock,
@@ -363,6 +369,7 @@ class UnitControl:
             data=command,
         )
 
+    @staticmethod
     def wait(sock : socket, transaction_id : int, device: int, unit: int, five_seconds: int):
         """
         Send a wait command to the controller.
