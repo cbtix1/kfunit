@@ -98,6 +98,9 @@ def main():
     get_subparsers.add_parser("device_type")
     get_subparsers.add_parser("ip")
     get_subparsers.add_parser("firmware")
+    unit_data_parser = get_subparsers.add_parser("unit_data")
+    unit_data_parser.add_argument("unit", type=int)
+    get_subparsers.add_parser("all_unit_data")
     
 
     # set
@@ -187,6 +190,15 @@ def main():
                 print(kf.get_device_ip())
             elif ns.target == "firmware":
                 print(kf.get_firmware_version())
+            elif ns.target == "unit_data":
+                unit_read_data = kf.get_cylinder_read_data(ns.unit)
+                print({key: getattr(unit_read_data, key) for key in unit_read_data.__slots__})
+            elif ns.target == "all_unit_data":
+                unit_read_data_list = kf.get_all_cylinder_read_data()
+                for unit, unit_read_data in enumerate(unit_read_data_list, start=1):
+                    print(f"Unit {unit} : ")
+                    print({key: getattr(unit_read_data, key) for key in unit_read_data.__slots__})
+                
             
 
         elif ns.command == "set":

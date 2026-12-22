@@ -139,7 +139,7 @@ class KFBoardContext:
             self.transaction_id = self.transaction_id + 1
             return val
 
-    def get_cylinder_read_data(self, device: int, unit: int) -> UnitReadData:
+    def get_cylinder_read_data(self, unit: int) -> UnitReadData:
         with self._lock:
             units = UnitControl.get_cylinder_read_data(self.sock, self.transaction_id)
             self.transaction_id = self.transaction_id + 1
