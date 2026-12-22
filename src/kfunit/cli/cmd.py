@@ -72,6 +72,10 @@ def main():
     zshake_off_parser.add_argument("count", type=int, help="Count value.")
     zshake_off_parser.add_argument("set", type=int, help="Set value.")
 
+    # get preset
+    get_preset_parser = subparsers.add_parser("get_preset")
+    get_preset_parser.add_argument("preset", type=int)
+
     # gui
     gui_parser = subparsers.add_parser("gui", help="Launch the GUI.")
     calib_parser = subparsers.add_parser("calib", help="Launch the calibration GUI.")
@@ -93,6 +97,7 @@ def main():
     get_subparsers.add_parser("device_type")
     get_subparsers.add_parser("ip")
     get_subparsers.add_parser("firmware")
+    
 
     # set
     set_parser = subparsers.add_parser("set", help="Set a board property.")
@@ -143,6 +148,9 @@ def main():
             kf.zshake_off(device=ns.device, unit=ns.unit, preset=ns.preset, count=ns.count, set=ns.set)
         elif ns.command == "set_maximum_range":
             kf.set_maximum_range(turns=ns.turns)
+        elif ns.command == "get_preset":
+            preset = kf.get_preset(preset=ns.preset)
+            print({key: getattr(preset, key) for key in preset.__slots__})
         elif ns.command == "get":
             if ns.target == "amp_config":
                 print(kf.get_amp_config())
@@ -170,6 +178,7 @@ def main():
                 print(kf.get_device_ip())
             elif ns.target == "firmware":
                 print(kf.get_firmware_version())
+            
 
         elif ns.command == "set":
             if ns.target == "amp_config":

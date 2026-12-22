@@ -280,9 +280,11 @@ class UnitControl:
             int: The preset value.
         """
         register_count = 6
-        if preset == 0:
+        # default preset
+        if preset == 0: 
             # 0x8A~0x8F
             start_address = 0x008A
+        # 1~14 preset
         else:
             # 0x92~
             start_address = 0x0092 + (preset-1) * register_count
@@ -308,7 +310,7 @@ class UnitControl:
         preset: int,
         value: PresetValue
     ):
-        if type(preset) is not int or preset not in range(1,7):
+        if type(preset) is not int or preset not in range(1,15):
             raise ValueError("Invalid preset number")
 
         values = (value.vel, value.vel_max, value.acc, value.acc_max, value.dec, value.dec_max)
