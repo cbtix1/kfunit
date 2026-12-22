@@ -1,5 +1,6 @@
 import argparse
 from kfunit.core.kf_board_context import DEFAULT_CONTROLLER_IP, DEFAULT_MODBUS_PORT, KFBoardContext
+from kfunit.core.unit_control import PresetValue
 
 def main():
     parser = argparse.ArgumentParser(description="Send commands to the controller.")
@@ -129,6 +130,14 @@ def main():
     device_number_set_parser = set_subparsers.add_parser("device_number")
     device_number_set_parser.add_argument("num", type=int)
     device_reset_parser = set_subparsers.add_parser("device_reset")
+    preset_set_parser = set_subparsers.add_parser("preset")
+    preset_set_parser.add_argument("preset", type=int)
+    preset_set_parser.add_argument("vel", type=int)
+    preset_set_parser.add_argument("vel_max", type=int)
+    preset_set_parser.add_argument("acc", type=int)
+    preset_set_parser.add_argument("acc_max", type=int)
+    preset_set_parser.add_argument("dec", type=int)
+    preset_set_parser.add_argument("dec_max", type=int)
 
     # demo_parser = set_subparsers.add_parser("demo", help="Run the donut fryer demo.")
     
@@ -233,6 +242,16 @@ def main():
                 kf.set_device_number(ns.num)
             elif ns.target == "device_reset":
                 kf.set_device_reset()
+            elif ns.target == "preset":
+                value = PresetValue(
+                    vel=ns.vel,
+                    vel_max=ns.vel_max,
+                    acc=ns.acc,
+                    acc_max=ns.acc_max,
+                    dec=ns.dec,
+                    dec_max=ns.dec_max
+                )
+                kf.set_preset(ns.preset, value)
         elif ns.command == "gui":
             from kfunit.gui.main_window import main as gui_main
             gui_main()
