@@ -6,7 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "kfunit"
 version = "0.1.0"
 description = "kfunit: Kitchlink Fry Unit"
-requires-python = ">=3.13"
+requires-python = ">=3.12.3"
+dependencies = [
+    "PySocks>=1.7.1",
+]
 
 [project.optional-dependencies]
 gui = [
